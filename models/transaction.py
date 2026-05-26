@@ -3,7 +3,6 @@ from enum import Enum
 from decimal import Decimal
 from datetime import datetime
 import uuid
-from typing import Optional
 
 class Category(Enum):
     FOOD = "food"
@@ -17,6 +16,7 @@ class Category(Enum):
     CABLES = "cables"
     SAVINGS = "savings"
     HEALTH = "health"
+    TRANSPORT = "transport"
     OTHERS = "others"
 
 class TransactionType(Enum):
@@ -32,7 +32,7 @@ class Transaction:
     date : datetime = field(default_factory = datetime.now)
     id : str  = field(default_factory = lambda : str(uuid.uuid4()))
     tags : list[str] = field(default_factory = list)
-    note : Optional[str] = None
+    note : str = ""
 
     def is_expense(self) -> bool :
         return self.transaction_type == TransactionType.EXPENSE
@@ -43,7 +43,7 @@ class Transaction:
     def to_dict(self) -> dict:
         return {
             "id": self.id,
-            "amount": self.amount,
+            "amount": str(self.amount),
             "category": self.category.value,
             "transaction_type": self.transaction_type.value,
             "description" : self.description,
@@ -52,12 +52,13 @@ class Transaction:
             "note" : self.note
 
         }
+        
     @classmethod
     def from_dict(cls, data) -> "Transaction":
         return cls(
 
             id = data["id"],
-            amount = data["amount"],
+            amount = Decimal(data["amount"]),
             category = Category(data["category"]),
             transaction_type = TransactionType(data["transaction_type"]),
             description = data["description"],

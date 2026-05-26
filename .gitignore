@@ -1,4 +1,24 @@
+# Virtual environment
 venv/
+
+# Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Environment variables
 .env
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+
+# Local data
+Data/
